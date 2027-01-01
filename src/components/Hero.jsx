@@ -111,7 +111,7 @@ export default function Hero() {
 
         // Scrub parallax: wrapper teks (outer) bergerak + rotate
         // Float di inner tetap jalan — transforms stack secara natural
-        gsap.to(".hero-text", {
+        const textScroll = {
             y: -100,
             rotation: -3,
             ease: "none",
@@ -121,7 +121,13 @@ export default function Hero() {
                 end: "bottom top",
                 scrub: 0.5,
             }
-        });
+        };
+        // Desktop: titik awal dikunci di 0 supaya teks nggak loncat saat scroll pertama
+        if (window.innerWidth >= 768) {
+            gsap.fromTo(".hero-text", { y: 0, rotation: 0 }, { ...textScroll, immediateRender: false });
+        } else {
+            gsap.to(".hero-text", textScroll);
+        }
 
     }, { scope: container });
 
